@@ -39,5 +39,6 @@ For example, [morphir-python](https://github.com/finos/morphir-python/blob/main/
 ```
 
 ## Links
-- [Python Hacking style guide](https://github.com/symphonyoss/python-symphony/blob/master/HACKING.rst)
+- [PEP 8](https://peps.python.org/pep-0008/), the style guide for Python code
+- [Python Packaging User Guide](https://packaging.python.org/), including how to [publish with GitHub Actions](https://packaging.python.org/en/latest/guides/publishing-package-distribution-releases-using-github-actions-ci-cd-workflows/)
 - [Python semantic release](https://python-semantic-release.readthedocs.io/), automatic semantic versioning for python projects
