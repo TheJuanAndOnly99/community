@@ -285,6 +285,30 @@ jobs:
 
 Users can then verify the image with the GitHub CLI, for example `gh attestation verify oci://ghcr.io/finos/<repository>:<tag> --owner finos`. 5-spot's `attest` job ([build.yaml](https://github.com/finos/5-spot/blob/main/.github/workflows/build.yaml)) uses this action, together with `sbom: true` on the build.
 
+## Signing images
+
+You can also sign the image with [cosign](https://docs.sigstore.dev/cosign/signing/signing_with_containers/). In keyless mode, cosign uses the workflow's OIDC token to get a short-lived signing certificate, so there is no signing key to store as a secret. The job needs `id-token: write`. Install cosign with [`sigstore/cosign-installer`](https://github.com/sigstore/cosign-installer), then sign by digest, so the signature covers exactly the image that was pushed:
+
+```yml
+      - name: Install cosign
+        uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+
+      - name: Sign the image
+        env:
+          DIGEST: ${{ steps.push.outputs.digest }}
+        run: cosign sign --yes "${IMAGE}@${DIGEST}"
+```
+
+Users verify the signature against the workflow identity, for example:
+
+```bash
+cosign verify ghcr.io/finos/<repository>:<tag> \
+  --certificate-identity-regexp '^https://github.com/finos/<repository>/' \
+  --certificate-oidc-issuer https://token.actions.githubusercontent.com
+```
+
+5-spot's `docker` job ([build.yaml](https://github.com/finos/5-spot/blob/main/.github/workflows/build.yaml)) signs its images this way on pushes to `main` and on releases, and skips signing for pull requests.
+
 ## Helm charts
 
 Helm charts can be published as OCI artifacts to GHCR, next to the images they deploy; see the Helm documentation on [registries](https://helm.sh/docs/topics/registries/). [open-resource-broker](https://github.com/finos/open-resource-broker/blob/main/.github/workflows/helm-chart-publish.yml) does this when a release is published. The job needs `packages: write`, logs in with the `GITHUB_TOKEN`, and pushes the packaged chart:
