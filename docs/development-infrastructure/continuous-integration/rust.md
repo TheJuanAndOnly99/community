@@ -49,8 +49,8 @@ Crates are published to [crates.io](https://crates.io/) with [`cargo publish`](h
 
 crates.io supports trusted publishing from GitHub Actions: the workflow exchanges a short-lived OpenID Connect (OIDC) token for a temporary crates.io token, so no long-lived `CARGO_REGISTRY_TOKEN` needs to be stored as a secret. The [`rust-lang/crates-io-auth-action`](https://github.com/rust-lang/crates-io-auth-action) gets the temporary token and revokes it when the job finishes.
 
-Trusted publishing can only be configured for a crate that already exists on crates.io, so the first release of a new crate still needs an API token. After that:
-1. In the crate's settings on crates.io, add a trusted publisher for your GitHub repository and workflow file (and, optionally, a GitHub environment).
+FINOS owns the crates.io account for FINOS crates, so [help@finos.org](mailto:help@finos.org) sets up trusted publishing. It can only be configured for a crate that already exists on crates.io, so the first release of a new crate still needs an API token; contact help@finos.org about that first release too. After that:
+1. Email help@finos.org to add the trusted publisher. Include the crate name, the GitHub repository (for example `finos/<repository>`), the workflow file name and, if you use one, the GitHub environment name.
 2. Grant `id-token: write` to the job that publishes.
 3. Pass the token from `crates-io-auth-action` to `cargo publish`:
 
