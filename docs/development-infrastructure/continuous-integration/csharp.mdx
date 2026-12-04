@@ -40,22 +40,14 @@ jobs:
 ## Release on NuGet
 [NuGet](https://www.nuget.org/) is the package manager for .NET, and nuget.org is the central package repository used by package authors and consumers.
 
-Create the package with [`dotnet pack`](https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-pack) and upload it with [`dotnet nuget push`](https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-nuget-push):
-
-```
-dotnet pack --configuration Release --output packages
-dotnet nuget push "packages/*.nupkg" --source https://api.nuget.org/v3/index.json --api-key <key>
-```
-
-### Trusted publishing
-nuget.org supports [Trusted Publishing](https://learn.microsoft.com/en-us/nuget/nuget-org/trusted-publishing) from GitHub Actions: the workflow exchanges a short-lived OpenID Connect (OIDC) token for a temporary nuget.org API key, so no long-lived API key needs to be stored as a secret. The temporary key is valid for one hour, so request it just before publishing.
+FINOS packages are published to nuget.org only through the FINOS account, using [Trusted Publishing](https://learn.microsoft.com/en-us/nuget/nuget-org/trusted-publishing) from GitHub Actions. The workflow signs in to nuget.org with a short-lived OpenID Connect (OIDC) token, so no nuget.org credentials are stored in the repository.
 
 To set it up:
-1. Email [help@finos.org](mailto:help@finos.org) to add the Trusted Publishing policy. FINOS owns the nuget.org account for FINOS packages, so FINOS sets it up. Include the package ID, the GitHub repository (for example `finos/<repository>`), the workflow file name and, if you use one, the GitHub environment name.
-2. Grant `id-token: write` to the job that publishes.
-3. Use [`NuGet/login`](https://github.com/NuGet/login) to get the temporary API key, passing the user name of the nuget.org account that owns the policy. Ask help@finos.org for it, and store it as a secret such as `NUGET_USER`.
+1. Email [help@finos.org](mailto:help@finos.org) to add the Trusted Publishing policy to the FINOS nuget.org account. Include the package ID, the GitHub repository (for example `finos/<repository>`), the workflow file name and, if you use one, the GitHub environment name.
+2. Store the FINOS nuget.org user name, which help@finos.org provides, as a repository secret such as `NUGET_USER`.
+3. In the release workflow, build the package with [`dotnet pack`](https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-pack). Then, in a job with `id-token: write`, sign in with [`NuGet/login`](https://github.com/NuGet/login) and upload the package with [`dotnet nuget push`](https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-nuget-push).
 
-For example, [fdc3-dotnet](https://github.com/finos/fdc3-dotnet/blob/main/.github/workflows/release.yml) builds and packs in a reusable build workflow, then publishes from `ubuntu-latest` when a GitHub release is published. The snippet below is its publish job, with the API key passed to `run:` through `env:` rather than inline:
+For example, [fdc3-dotnet](https://github.com/finos/fdc3-dotnet/blob/main/.github/workflows/release.yml) runs `dotnet pack` in its reusable [build workflow](https://github.com/finos/fdc3-dotnet/blob/main/.github/workflows/build.yml) and uploads the packages as an artifact. When a GitHub release is published, its `nuget-push` job signs in with `NuGet/login` and pushes them to nuget.org:
 
 ```yml
   nuget-push:
