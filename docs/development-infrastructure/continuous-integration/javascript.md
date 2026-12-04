@@ -111,6 +111,6 @@ Release configurations can also be [shared across npm projects](https://semantic
 Semantic release allows [additional configurations](https://semantic-release.gitbook.io/semantic-release/usage/plugins) to customise the release flow.
 
 ## VS Code extensions
-VS Code extensions are packaged and published with [`@vscode/vsce`](https://code.visualstudio.com/api/working-with-extensions/publishing-extension). Publishing to the Visual Studio Marketplace needs a personal access token, stored as a repository secret.
+VS Code extensions are packaged and published with [`@vscode/vsce`](https://code.visualstudio.com/api/working-with-extensions/publishing-extension). FINOS extensions are published to the Visual Studio Marketplace only through the FINOS publisher account, not personal publishers. Publishing needs an access token for that publisher: ask [help@finos.org](mailto:help@finos.org) to set it up, and store the token as a repository secret.
 
 For example, the [architecture-as-code](https://github.com/finos/architecture-as-code/blob/main/.github/workflows/automated-release-vscode.yml) VS Code extension workflow packages the extension with `npx @vscode/vsce package` and publishes it with `npx @vscode/vsce publish`, using a `VSCE_PAT` secret that is passed only to the publish step.
