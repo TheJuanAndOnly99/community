@@ -51,9 +51,9 @@ dotnet nuget push "packages/*.nupkg" --source https://api.nuget.org/v3/index.jso
 nuget.org supports [Trusted Publishing](https://learn.microsoft.com/en-us/nuget/nuget-org/trusted-publishing) from GitHub Actions: the workflow exchanges a short-lived OpenID Connect (OIDC) token for a temporary nuget.org API key, so no long-lived API key needs to be stored as a secret. The temporary key is valid for one hour, so request it just before publishing.
 
 To set it up:
-1. On nuget.org, open **Trusted Publishing** from your user menu and add a policy for your GitHub repository owner, repository and workflow file name.
+1. Email [help@finos.org](mailto:help@finos.org) to add the Trusted Publishing policy. FINOS owns the nuget.org account for FINOS packages, so FINOS sets it up. Include the package ID, the GitHub repository (for example `finos/<repository>`), the workflow file name and, if you use one, the GitHub environment name.
 2. Grant `id-token: write` to the job that publishes.
-3. Use [`NuGet/login`](https://github.com/NuGet/login) to get the temporary API key, passing the nuget.org user name.
+3. Use [`NuGet/login`](https://github.com/NuGet/login) to get the temporary API key, passing the user name of the nuget.org account that owns the policy. Ask help@finos.org for it, and store it as a secret such as `NUGET_USER`.
 
 For example, [fdc3-dotnet](https://github.com/finos/fdc3-dotnet/blob/main/.github/workflows/release.yml) builds and packs in a reusable build workflow, then publishes from `ubuntu-latest` when a GitHub release is published. The snippet below is its publish job, with the API key passed to `run:` through `env:` rather than inline:
 
