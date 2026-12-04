@@ -21,9 +21,9 @@ You can also use the FINOS Parent POM as inspiration to enhance your own (parent
 ## Artifact publishing
 All Java projects hosted by the Foundation are expected to use `org.finos.<project slug>` as `groupId`, in order to identify the source of the artifact, and associate it unequivocally to the FINOS project; all released artifacts for incubating and graduated projects must be hosted on [Maven central](https://central.sonatype.com/search?q=org.finos&smo=true).
 
-To publish artifacts into Maven Central, you can either use the FINOS Parent POM and inherit its configuration, or copy it [from here](https://github.com/finos/finos-parent-pom/blob/finos-10/pom.xml).
+To publish artifacts into Maven Central, you can either use the FINOS Parent POM and inherit its configuration, or copy it [from here](https://github.com/finos/finos-parent-pom/blob/main/pom.xml).
 
-We also strongly suggest to rely on CI/CD actions to execute the deployment, in order to avoid falling into OS or environment-specific challenges; the [FINOS Parent POM GitHub Action](https://github.com/finos/finos-parent-pom/blob/finos-10/.github/workflows/build.yml) provides a working example, which needs very little changes to adapt to any Maven project. When you adapt it, follow the [hardening checklist](/docs/development-infrastructure/continuous-integration/intro#hardening-checklist): pass each secret only to the step that needs it rather than through the workflow-level `env:`, set `permissions:` to only what the release needs, and pin actions to a full commit SHA.
+We also strongly suggest to rely on CI/CD actions to execute the deployment, in order to avoid falling into OS or environment-specific challenges; the [FINOS Parent POM GitHub Action](https://github.com/finos/finos-parent-pom/blob/main/.github/workflows/build.yml) provides a working example, which needs very little changes to adapt to any Maven project. When you adapt it, follow the [hardening checklist](/docs/development-infrastructure/continuous-integration/intro#hardening-checklist): pass each secret only to the step that needs it rather than through the workflow-level `env:`, set `permissions:` to only what the release needs, and pin actions to a full commit SHA.
 
 First step is to make sure that the following tags are NOT included in your `pom.xml` files:
 1. `<distributionManagement>`
@@ -33,7 +33,7 @@ First step is to make sure that the following tags are NOT included in your `pom
 Also make sure that:
   1. your GitHub Action generates artifacts GPG-signed using the key provisioned by FINOS (see below), ready to be deployed
   2. you have properly configured your versioning updates (either using the `maven-release-plugin` or manually, using the `maven-versions-plugin`)
-  3. your GitHub Action includes `actions/setup-java`, using the following `server-*` and `gpg-*` parameters [shown here](https://github.com/finos/finos-parent-pom/blob/finos-10/.github/workflows/build.yml#L38-L42)
+  3. your GitHub Action includes `actions/setup-java`, using the following `server-*` and `gpg-*` parameters [shown here](https://github.com/finos/finos-parent-pom/blob/main/.github/workflows/build.yml#L38-L42)
   4. the `server-id` in item 3 must match with the `<publishingServerId>` configuration of the `central-publishing-maven-plugin` in `pom.xml`; if you're using the FINOS Parent POM, you can override it using the `<publish.server.id>` property (default is `ossrh`)
 
 At this point you can request the setup of Maven Central credentials and GPG key for artifact signing to help@finos.org for your (FINOS) Github repository (the provisioning process normally takes 3-4 working days) and trigger the workflow.
@@ -61,7 +61,7 @@ export GPG_TTY=$(tty)
 mvn release:prepare release:perform -Prelease
 ```
 
-Note that the artifact publishing process is delivered by the `central-publishing-maven-plugin:publish` goal, which is included in the `<release.goals>` property, see https://github.com/finos/finos-parent-pom/blob/finos-10/pom.xml#L75
+Note that the artifact publishing process is delivered by the `central-publishing-maven-plugin:publish` goal, which is included in the `<release.goals>` property, see https://github.com/finos/finos-parent-pom/blob/main/pom.xml#L75
 
 ### Known issues
 If the release command fails with "gpg: signing failed: Inappropriate ioctl for device", run the following command and try again (see also the [GnuPG agent documentation](https://www.gnupg.org/documentation/manuals/gnupg/Invoking-GPG_002dAGENT.html)).
