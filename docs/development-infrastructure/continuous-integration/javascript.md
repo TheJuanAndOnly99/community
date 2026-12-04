@@ -25,7 +25,7 @@ There are some situations where it is not possible to specify the scope of a pac
 npm supports [trusted publishing](https://docs.npmjs.com/trusted-publishers/) from GitHub Actions: npm accepts a short-lived OpenID Connect (OIDC) token from the workflow, so no long-lived `NPM_TOKEN` needs to be stored as a secret. For packages published this way from a public repository, npm also generates [provenance](https://docs.npmjs.com/generating-provenance-statements) automatically.
 
 To set it up:
-1. On npmjs.com, open the package settings and add a trusted publisher for your GitHub repository and the workflow file that publishes it.
+1. Email [help@finos.org](mailto:help@finos.org) to add the trusted publisher. FINOS owns the npm accounts for FINOS packages, so FINOS sets it up. Include the package name, the GitHub repository (for example `finos/<repository>`), the workflow file name (for example `publish.yml`) and, if you use one, the GitHub environment name.
 2. Grant `id-token: write` to the job that runs `npm publish`.
 3. Use npm CLI 11.5.1 or later and Node.js 22.14.0 or later, as npm's trusted publishing documentation requires. If the npm bundled with your Node.js version is older, upgrade npm in the workflow before publishing, as cucumber-testing-steps does.
 
