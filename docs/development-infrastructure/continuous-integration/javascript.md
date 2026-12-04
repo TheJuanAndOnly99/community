@@ -10,11 +10,9 @@ In the last decade, Javascript (JS) has been increasingly used for backend softw
 Node.js is a Javascript runtime for running JS code; the `node` command line is [easy to install](https://nodejs.org/en/download/) and provides a rich [set of options](https://nodejs.org/api/cli.html) to manage the entire project lifecycle.
 
 ## Publishing on npm
-[npm](https://docs.npmjs.com/) is the Node.js package manager, enabling developers to fetch and publish Node.js packages; project teams can use their own npm credentials to publish packages (locally or via CI), or ask [help@finos.org](mailto:help@finos.org) to support setting up the release process.
+[npm](https://docs.npmjs.com/) is the Node.js package manager, enabling developers to fetch and publish Node.js packages. FINOS packages are published only through the FINOS npm account, not from personal accounts: ask [help@finos.org](mailto:help@finos.org) to set up the release process, using [trusted publishing](#trusted-publishing) from GitHub Actions.
 
-To date, the Foundation has provisioned:
-1. The [FINOS npm organisation](https://www.npmjs.com/org/finos), that is used as a directory of all npm packages that are released from a FINOS hosted project or working group.
-2. A FINOS Admin user, which can be used to publish NPM packages to NPMJS, if a Project Lead is unable to create a personal account to do so
+The [FINOS npm organisation](https://www.npmjs.com/org/finos) is the directory of all npm packages released from a FINOS hosted project or working group.
 
 ### Using package scoping
 All npm packages released under the FINOS npm organisation should define the @finos scope, in order to point to the npm organisation; if you're not familiar, [read more about scoped packages](https://docs.npmjs.com/cli/v12/using-npm/scope).
