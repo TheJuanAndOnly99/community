@@ -71,9 +71,7 @@ export GPG_TTY=$(tty)
 
 You can also override the `gpg` executable by adding `-Dgpg.executable=gpg2` in your CLI or into Maven profiles.
 
-## Other JVM build tools
-
-### Gradle
+## Gradle
 Gradle projects publish to Maven Central through Sonatype's [OSSRH Staging API](https://central.sonatype.org/publish/publish-portal-ossrh-staging-api/), which accepts uploads from Gradle plugins written for the former OSSRH service. The same rules apply as for Maven: use `org.finos.<project slug>` as `groupId`, sign artifacts with GPG, and request the Maven Central credentials and GPG key from help@finos.org.
 
 For example, [symphony-bdk-java](https://github.com/finos/symphony-bdk-java/blob/main/build.gradle#L43-L55) configures the [Gradle Nexus Publish Plugin](https://github.com/gradle-nexus/publish-plugin) with these URLs:
@@ -87,17 +85,6 @@ nexusPublishing {
         }
     }
 }
-```
-
-### Clojure (Leiningen)
-[**Clojure**](https://clojure.org/) is a dialect of the Lisp programming language that runs on the Java virtual machine, Common Language Runtime, and JavaScript engines; the Foundation hosts [some Clojure projects](https://github.com/finos?q=&type=&language=clojure) that can be browsed as examples.
-
-Clojure code can be built and distributed using different build tools, but [Leiningen](https://leiningen.org/) is the most commonly used at FINOS. The deployable unit for Leiningen projects is a JAR file and matching POM, which means that Clojure projects can be deployed to any Maven repository. Wherever appropriate, follow the artifact publishing rules above (artifact naming and versioning, in particular).
-
-A Clojars badge can be added at the top of the project's root-level `README.md` file, using the following Markdown syntax:
-
-```
-[![Clojars Project](https://img.shields.io/clojars/v/<group id>/<artifact id>.svg)](https://clojars.org/<group id>/<artifact id>)
 ```
 
 ## Project Documentation
