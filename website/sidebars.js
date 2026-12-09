@@ -56,7 +56,9 @@ module.exports = {
         href:"/docs/governance/#open-standard-projects"
       },      
       "governance/special-interest-groups/intro",
-      "governance/meeting-procedures"
+      "governance/meeting-procedures",
+      "governance/project-newsletters",
+      "governance/project-votes"
     ],
     'Project Collaboration': [
       {
