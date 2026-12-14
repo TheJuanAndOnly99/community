@@ -13,16 +13,16 @@ Before we start, please know that all in-person and online interactions must hap
 As an individual you can play a huge part in amplifying our open-source message by following us, engaging / resharing, and sending us questions / feedback on [X](https://twitter.com/finosfoundation) or [LinkedIn](https://www.linkedin.com/company/finosfoundation/).
 
 ## Meet the Community!
-Why not join a Project or a SIG online Meeting? Browse the [FINOS Community Calendar](https://www.finos.org/calendar) and know all of our project or SIG meetings are open to anyone and free to attend. 
+Why not join a Project or a SIG online Meeting? Browse the [FINOS Community Calendar](https://calendar.finos.org) and know all of our project or SIG meetings are open to anyone and free to attend. 
 
 Ready to meet the Community at large, online or in person? Take a look at our [recurring meetups schedule](/docs/growing-your-project-community/meetups) and our [Events](https://www.finos.org/hosted-events), including our flagship event the [Open Source in Finance Forum](https://events.linuxfoundation.org/open-source-finance-forum/), the global event solely dedicated to open source in financial services. 
 
 ## Mailing Lists
 FINOS mailing lists are a key channel for community activity. Below are the foundation-wide and project-specific mailing lists. Most FINOS mailing lists are LFX mailing lists on [Groups.io](https://lists.finos.org/g/parent/subgroups), with the `@lists.finos.org` suffix. Some older lists are still Google Groups on `@finos.org` (**Google login required** for web access); no new Google Groups are being created.
 
-> To subscribe to a mailing list, send an email to the list name with `+subscribe` added, for example [zenith+subscribe@lists.finos.org](mailto:zenith+subscribe@lists.finos.org) or, for a Google Group, [community+subscribe@finos.org](mailto:community+subscribe@finos.org). You can also join `@lists.finos.org` lists on [Groups.io](https://lists.finos.org/g/parent/subgroups) or in [LFX Self Serve](https://app.lfx.dev/docs/mailing-lists), or email [help@finos.org](mailto:help@finos.org) and ask to be added. Google Group web archives may be blocked by some financial services organizations.
+> To subscribe to a mailing list, send an email to the list name with `+subscribe` added, for example [zenith+subscribe@lists.finos.org](mailto:zenith+subscribe@lists.finos.org) or, for a Google Group, [community+subscribe@finos.org](mailto:community+subscribe@finos.org). You can also join `@lists.finos.org` lists on [Groups.io](https://lists.finos.org/g/parent/subgroups) or in the [LFX app](https://app.lfx.dev/docs/mailing-lists), or email [help@finos.org](mailto:help@finos.org) and ask to be added. Google Group web archives may be blocked by some financial services organizations.
 
-Maintainers create and manage their own project mailing lists in LFX Self Serve; see [Create a mailing list for your project](/docs/collaboration-infrastructure#create-a-mailing-list-for-your-project).
+Maintainers create and manage their own project mailing lists in the LFX app; see [Create a mailing list for your project](/docs/collaboration-infrastructure#create-a-mailing-list-for-your-project).
 
 Please note that membership in some lists is restricted, and requests to subscribe to those lists may only be accepted if membership requirements are met. In order to manage spam, all Foundation mailing lists that allow posting by the general public are moderated, which can result in slight delays in delivery.
 
